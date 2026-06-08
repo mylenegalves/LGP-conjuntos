@@ -83,7 +83,32 @@ int main (){
                 }
                 break;
             case 4:
-            //uniao
+            {
+                    int ind1, ind2;
+                    int novo = contador;
+                    int pos = 0;
+
+                    printf("Digite o indice do primeiro conjunto: \n");
+                    scanf("%d", &ind1);
+                    printf("Digite o indice do segundo conjunto: \n");
+                    scanf("%d", &ind2);
+                    if(ind1 < 0 || ind1 >= contador || ind2 < 0 || ind2 >= contador)
+                        printf("Conjunto invalido!\n");
+                    else {
+                        contador++;
+                        for(i = 0; i < N; i++)
+                            if(m[ind1][i] != 0){
+                                m[novo][pos] = m[ind1][i];
+                                pos++;
+                            }
+                        for(i = 0; i < N; i++){
+                            if(m[ind2][i] != 0 && busca(m[novo], N, m[ind2][i]) == -1){
+                                m[novo][pos] = m[ind2][i];
+                                pos++;
+                            }
+                        }
+                    }
+                }
                 break;
             case 5:
             // intersecao
